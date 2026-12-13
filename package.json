@@ -1,0 +1,13 @@
+{
+  "name": "panay",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "dev": "pnpm --filter @panay/web dev",
+    "cek-data": "node scripts/cek-data.mjs"
+  }
+}
