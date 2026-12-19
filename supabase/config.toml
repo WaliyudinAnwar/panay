@@ -1,0 +1,6 @@
+# Konfigurasi Supabase CLI untuk Panay (hanya bagian yang berbeda dari bawaan).
+project_id = "panay"
+
+[functions.server-time]
+# Jam server boleh diminta tanpa login (dipakai pengaman jam di perangkat).
+verify_jwt = false
