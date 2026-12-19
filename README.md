@@ -7,11 +7,14 @@ Panay hanya buka di akhir pekan, tanggal merah, dan libur sekolah. Orang tua bis
 
 | Folder | Isi |
 | --- | --- |
-| `apps/web` | Aplikasi PWA (React + Vite). Saat ini: layar "Panay buka" / "Panay sedang tidur" sesuai jadwal. |
-| `packages/core` | Logika jadwal (`bolehMain`, `hariMainBerikutnya`, `periksaAturan`) dan pengaman jam (`waktuTerpercaya`), lengkap dengan tes. |
+| `apps/web` | Aplikasi PWA (React + Vite): beranda buka/tidur sesuai jadwal, game Tebak Gambar dengan narator suara, gerbang orang tua (soal hitungan + PIN), dan dasbor jadwal. |
+| `packages/core` | Logika jadwal (`bolehMain`, `hariMainBerikutnya`, `periksaAturan`), pengaman jam (`waktuTerpercaya`), dan PIN (`cobaPin`), lengkap dengan tes. |
+| `packages/game-tebak` | Logika Tebak Gambar: membuat sesi soal, pengecoh, dan bintang. |
+| `content/tebak-gambar` | Paket soal Tebak Gambar (JSON): hewan, buah, kendaraan. |
 | `data/libur` | Libur nasional dan cuti bersama per tahun, dari SKB 3 Menteri. |
 | `data/kalender-sekolah` | Libur sekolah per provinsi (format ada di README folder itu). |
 | `supabase/migrations` | Skema database Tahap 1 dengan Row Level Security. |
+| `supabase/functions` | Edge Functions: `server-time`, `verify-pin`, `update-rules`. Lihat `supabase/README.md`. |
 | `supabase/tests` | Uji RLS yang bisa dijalankan di Postgres biasa. |
 
 ## Urutan aturan jadwal
@@ -40,6 +43,10 @@ DATABASE_URL=postgres://... scripts/uji-rls.sh   # uji migrasi + RLS di Postgres
 ```
 
 Butuh Node 22 dan pnpm 10.
+
+## Status data
+
+Sampai akun Supabase dibuat, aturan jadwal, PIN, menit main, dan bintang disimpan di perangkat (localStorage). Narator memakai suara sintetis bawaan perangkat (Web Speech API), jadi gratis.
 
 ## Biaya
 

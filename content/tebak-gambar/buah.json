@@ -1,0 +1,17 @@
+{
+  "id": "buah",
+  "nama": "Buah",
+  "pertanyaan": "Ini buah apa?",
+  "kartu": [
+    { "id": "pisang", "gambar": "🍌", "jawaban": "Pisang", "fakta": "Pisang tumbuh bergerombol dalam satu tandan." },
+    { "id": "mangga", "gambar": "🥭", "jawaban": "Mangga", "fakta": "Mangga matang rasanya manis dan harum." },
+    { "id": "nanas", "gambar": "🍍", "jawaban": "Nanas", "fakta": "Nanas punya mahkota daun di bagian atasnya." },
+    { "id": "semangka", "gambar": "🍉", "jawaban": "Semangka", "fakta": "Semangka banyak mengandung air, segar dimakan saat panas." },
+    { "id": "kelapa", "gambar": "🥥", "jawaban": "Kelapa", "fakta": "Di dalam kelapa ada air yang bisa diminum." },
+    { "id": "jeruk", "gambar": "🍊", "jawaban": "Jeruk", "fakta": "Jeruk mengandung banyak vitamin C." },
+    { "id": "anggur", "gambar": "🍇", "jawaban": "Anggur", "fakta": "Anggur tumbuh bergerombol di tanaman yang merambat." },
+    { "id": "apel", "gambar": "🍎", "jawaban": "Apel", "fakta": "Di Indonesia, apel banyak ditanam di Malang, Jawa Timur." },
+    { "id": "stroberi", "gambar": "🍓", "jawaban": "Stroberi", "fakta": "Biji stroberi ada di bagian luar buahnya." },
+    { "id": "alpukat", "gambar": "🥑", "jawaban": "Alpukat", "fakta": "Alpukat punya satu biji besar di tengahnya." }
+  ]
+}
