@@ -1,71 +1,69 @@
-import { type HasilJadwal, bagianWaktu, bolehMain, hariMainBerikutnya } from '@panay/core';
-import { useEffect, useState } from 'react';
-import { kalender } from './kalender';
-import { bacaAturan, bacaMenit, tambahMenit } from './penyimpanan';
+import { type HasilJadwal, bagianWaktu, bolehMain } from '@panay/core';
+import type { PaketTebak } from '@panay/game-tebak';
+import { useCallback, useEffect, useState } from 'react';
+import { kalenderUntuk } from './kalender';
+import { Beranda } from './layar/Beranda';
+import { Dasbor } from './layar/Dasbor';
+import { Gerbang } from './layar/Gerbang';
+import { Tebak } from './layar/Tebak';
+import { bacaAturan, bacaBonus, bacaMenit, bacaProvinsi, tambahMenit } from './penyimpanan';
 
-const NAMA_HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-const NAMA_BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+export const SESI_DASBOR_MS = 15 * 60 * 1000;
 
-function sebutTanggal(t: string): string {
-  const [th, bl, tg] = t.split('-').map(Number);
-  const hari = new Date(Date.UTC(th!, bl! - 1, tg!)).getUTCDay();
-  return `${NAMA_HARI[hari]}, ${tg} ${NAMA_BULAN[bl! - 1]}`;
-}
+type Layar = { nama: 'beranda' } | { nama: 'tebak'; paket: PaketTebak } | { nama: 'gerbang' } | { nama: 'dasbor'; sampai: number };
 
-function hitung(): HasilJadwal {
+export function hitungJadwal(sekarang = new Date()): HasilJadwal {
   const aturan = bacaAturan();
-  const sekarang = new Date();
   const { tanggal } = bagianWaktu(sekarang, aturan.zonaWaktu);
-  return bolehMain(aturan, kalender, sekarang, bacaMenit(tanggal));
+  return bolehMain(aturan, kalenderUntuk(bacaProvinsi()), sekarang, bacaMenit(tanggal), bacaBonus(tanggal));
 }
 
 export function App() {
-  const [hasil, setHasil] = useState(hitung);
+  const [layar, setLayar] = useState<Layar>({ nama: 'beranda' });
+  const [jadwal, setJadwal] = useState(() => hitungJadwal());
+  const segarkan = useCallback(() => setJadwal(hitungJadwal()), []);
 
-  // Hitung ulang tiap menit; selama boleh main, catat menit terpakai.
+  // Tiap menit: catat menit main (hanya saat anak sedang di area main dan layar terlihat), lalu hitung ulang.
   useEffect(() => {
     const id = setInterval(() => {
-      const kini = hitung();
-      if (kini.boleh && document.visibilityState === 'visible') tambahMenit(kini.tanggal, 1);
-      setHasil(hitung());
+      const kini = hitungJadwal();
+      const diAreaAnak = layar.nama === 'beranda' || layar.nama === 'tebak';
+      if (kini.boleh && diAreaAnak && document.visibilityState === 'visible') tambahMenit(kini.tanggal, 1);
+      setJadwal(hitungJadwal());
+      if (layar.nama === 'dasbor' && Date.now() > layar.sampai) setLayar({ nama: 'beranda' });
     }, 60_000);
     return () => clearInterval(id);
-  }, []);
+  }, [layar]);
 
-  if (hasil.boleh) {
-    return (
-      <main className="layar buka">
-        <h1>Panay buka!</h1>
-        <p className="sub">
-          {hasil.namaLibur ? `Hari ini libur: ${hasil.namaLibur}. ` : ''}Waktu main tersisa {hasil.sisaMenit} menit.
-        </p>
-        <div className="tombol-baris">
-          <button className="tombol hijau" type="button">Tebak Gambar</button>
-          <button className="tombol biru" type="button">Petualangan Nusantara</button>
-        </div>
-        <p className="catatan">Gamenya sedang dibangun. Sampai jumpa di tahap berikutnya!</p>
-      </main>
-    );
-  }
+  // Waktu habis atau jam tutup di tengah game: kembali ke beranda (yang menampilkan layar tidur).
+  useEffect(() => {
+    if (!jadwal.boleh && layar.nama === 'tebak') setLayar({ nama: 'beranda' });
+  }, [jadwal.boleh, layar.nama]);
 
-  const berikut = hariMainBerikutnya(bacaAturan(), kalender, new Date());
-  const pesan: Record<string, string> = {
-    'hari-sekolah': 'Hari ini hari sekolah. Semangat belajar ya!',
-    'ditutup-ortu': 'Hari ini Panay libur dulu, kata Ayah atau Ibu.',
-    'belum-jam-main': 'Masih terlalu pagi. Panay belum bangun.',
-    'lewat-jam-main': 'Sudah malam. Panay tidur dulu, kamu juga ya!',
-    'waktu-habis': 'Waktu main hari ini sudah habis. Hebat sudah main!',
+  const keBeranda = () => {
+    segarkan();
+    setLayar({ nama: 'beranda' });
   };
-  return (
-    <main className="layar tidur">
-      <h1>Panay sedang tidur</h1>
-      <p className="sub">{pesan[hasil.alasan ?? 'hari-sekolah']}</p>
-      {berikut && (
-        <p className="kapan">
-          Main lagi: <strong>{sebutTanggal(berikut.tanggal)}</strong>
-          {berikut.nama ? ` (${berikut.nama})` : ''}
-        </p>
-      )}
-    </main>
-  );
+
+  switch (layar.nama) {
+    case 'tebak':
+      return <Tebak paket={layar.paket} kembali={keBeranda} />;
+    case 'gerbang':
+      return (
+        <Gerbang
+          kembali={keBeranda}
+          masuk={() => setLayar({ nama: 'dasbor', sampai: Date.now() + SESI_DASBOR_MS })}
+        />
+      );
+    case 'dasbor':
+      return <Dasbor keluar={keBeranda} />;
+    default:
+      return (
+        <Beranda
+          jadwal={jadwal}
+          mainTebak={(paket) => setLayar({ nama: 'tebak', paket })}
+          keOrangTua={() => setLayar({ nama: 'gerbang' })}
+        />
+      );
+  }
 }

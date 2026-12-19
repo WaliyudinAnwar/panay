@@ -1,0 +1,19 @@
+{
+  "id": "kendaraan",
+  "nama": "Kendaraan",
+  "pertanyaan": "Ini kendaraan apa?",
+  "kartu": [
+    { "id": "sepeda", "gambar": "🚲", "jawaban": "Sepeda", "fakta": "Sepeda dikayuh dengan kaki dan tidak butuh bensin." },
+    { "id": "bus", "gambar": "🚌", "jawaban": "Bus", "fakta": "Bus bisa membawa banyak penumpang sekaligus." },
+    { "id": "kereta", "gambar": "🚆", "jawaban": "Kereta", "fakta": "Kereta berjalan di atas rel." },
+    { "id": "kapal", "gambar": "🚢", "jawaban": "Kapal", "fakta": "Kapal menghubungkan pulau-pulau di Indonesia." },
+    { "id": "pesawat", "gambar": "✈️", "jawaban": "Pesawat", "fakta": "Pesawat terbang tinggi di atas awan." },
+    { "id": "motor", "gambar": "🏍️", "jawaban": "Motor", "fakta": "Naik motor harus memakai helm." },
+    { "id": "mobil", "gambar": "🚗", "jawaban": "Mobil", "fakta": "Mobil punya empat roda." },
+    { "id": "perahu", "gambar": "⛵", "jawaban": "Perahu Layar", "fakta": "Perahu layar bergerak karena didorong angin." },
+    { "id": "bajaj", "gambar": "🛺", "jawaban": "Bajaj", "fakta": "Bajaj beroda tiga dan bisa ditemui di Jakarta." },
+    { "id": "helikopter", "gambar": "🚁", "jawaban": "Helikopter", "fakta": "Helikopter bisa terbang lurus ke atas." },
+    { "id": "ambulans", "gambar": "🚑", "jawaban": "Ambulans", "fakta": "Ambulans membawa orang sakit ke rumah sakit." },
+    { "id": "truk", "gambar": "🚚", "jawaban": "Truk", "fakta": "Truk mengangkut barang-barang berat." }
+  ]
+}

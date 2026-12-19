@@ -20,9 +20,24 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm cek-data
+      - name: Logika PIN di aplikasi dan server harus sama
+        run: cmp packages/core/src/pin.ts supabase/functions/_shared/pin.ts
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+
+  functions:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: supabase/functions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: deno check server-time/index.ts verify-pin/index.ts update-rules/index.ts
+      - run: deno test _shared/
 
   database:
     runs-on: ubuntu-latest

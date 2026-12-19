@@ -1,0 +1,19 @@
+{
+  "id": "hewan",
+  "nama": "Hewan",
+  "pertanyaan": "Ini hewan apa?",
+  "kartu": [
+    { "id": "orangutan", "gambar": "🦧", "jawaban": "Orangutan", "fakta": "Orangutan hidup di hutan Sumatra dan Kalimantan." },
+    { "id": "gajah", "gambar": "🐘", "jawaban": "Gajah", "fakta": "Gajah memakai belalainya untuk minum dan mengambil makanan." },
+    { "id": "harimau", "gambar": "🐅", "jawaban": "Harimau", "fakta": "Harimau Sumatra adalah harimau asli Indonesia." },
+    { "id": "buaya", "gambar": "🐊", "jawaban": "Buaya", "fakta": "Buaya bisa diam lama sekali di dalam air." },
+    { "id": "kura-kura", "gambar": "🐢", "jawaban": "Kura-kura", "fakta": "Kura-kura bisa menyembunyikan kepalanya di dalam tempurung." },
+    { "id": "nuri", "gambar": "🦜", "jawaban": "Burung Nuri", "fakta": "Burung nuri berbulu warna-warni, banyak hidup di Maluku dan Papua." },
+    { "id": "kupu-kupu", "gambar": "🦋", "jawaban": "Kupu-kupu", "fakta": "Sebelum bisa terbang, kupu-kupu adalah ulat." },
+    { "id": "kerbau", "gambar": "🐃", "jawaban": "Kerbau", "fakta": "Kerbau suka berendam di lumpur supaya badannya sejuk." },
+    { "id": "kuda", "gambar": "🐎", "jawaban": "Kuda", "fakta": "Kuda bisa tidur sambil berdiri." },
+    { "id": "ayam", "gambar": "🐓", "jawaban": "Ayam", "fakta": "Ayam jantan berkokok di pagi hari." },
+    { "id": "bebek", "gambar": "🦆", "jawaban": "Bebek", "fakta": "Kaki bebek berselaput, jadi pandai berenang." },
+    { "id": "kambing", "gambar": "🐐", "jawaban": "Kambing", "fakta": "Kambing pandai memanjat bukit berbatu." }
+  ]
+}
